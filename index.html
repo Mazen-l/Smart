@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سنتر سمارت ابن خلدون | Smart Ibn Khaldoun Educational Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Tajawal:wght@400;500;700;800&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Tajawal',sans-serif;
+  background:#0D0D0D;
+  color:#fff;
+  overflow-x:hidden;
+  line-height:1.6
+}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+img{max-width:100%;display:block}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:#0D0D0D}
+::-webkit-scrollbar-thumb{background:#F5C518;border-radius:4px}
+
+/* ===== NAVBAR ===== */
+.navbar{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:12px 20px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(13,13,13,0.85);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(245,197,24,0.15);
+  transition:all .3s
+}
+.navbar.scrolled{box-shadow:0 4px 30px rgba(245,197,24,0.1)}
+.nav-logo{
+  display:flex;align-items:center;gap:10px
+}
+.nav-logo img{
+  width:50px;height:50px;border-radius:50%;
+  object-fit:cover;
+  border:2px solid #F5C518
+}
+.nav-logo span{
+  font-family:'Cairo',sans-serif;
+  font-weight:700;font-size:18px;
+  color:#F5C518
+}
+.nav-links{
+  display:flex;align-items:center;gap:28px
+}
+.nav-links a{
+  font-size:15px;font-weight:500;
+  color:#ccc;transition:color .3s;
+  position:relative
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;
+  background:#F5C518;transition:width .3s
+}
+.nav-links a:hover{color:#F5C518}
+.nav-links a:hover::after{width:100%}
+.nav-cta{
+  background:#F5C518;color:#0D0D0D!important;
+  padding:10px 24px;border-radius:30px;
+  font-weight:700!important;font-size:14px!important;
+  transition:transform .3s,box-shadow .3s
+}
+.nav-cta::after{display:none!important}
+.nav-cta:hover{transform:scale(1.05);box-shadow:0 0 25px rgba(245,197,24,0.4)}
+.hamburger{
+  display:none;flex-direction:column;gap:5px;cursor:pointer;
+  background:none;border:none;padding:5px
+}
+.hamburger span{
+  width:28px;height:3px;background:#F5C518;
+  border-radius:2px;transition:all .3s
+}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(6px,6px)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(6px,-6px)}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  padding:100px 20px 60px;
+  background:#0D0D0D
+}
+.hero::before{
+  content:'';
+  position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+  background:
+    radial-gradient(circle at 20% 50%, rgba(245,197,24,0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(215,38,56,0.05) 0%, transparent 40%),
+    radial-gradient(circle at 50% 80%, rgba(245,197,24,0.06) 0%, transparent 50%);
+  animation:heroPulse 8s ease-in-out infinite;
+  pointer-events:none
+}
+@keyframes heroPulse{
+  0%,100%{transform:scale(1) rotate(0deg)}
+  50%{transform:scale(1.1) rotate(3deg)}
+}
+.particles{
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  pointer-events:none;overflow:hidden
+}
+.particle{
+  position:absolute;width:4px;height:4px;
+  background:#F5C518;border-radius:50%;
+  opacity:0;animation:particleFloat 6s ease-in-out infinite
+}
+.particle:nth-child(1){left:10%;animation-delay:0s;animation-duration:7s}
+.particle:nth-child(2){left:25%;animation-delay:1s;animation-duration:5s;width:3px;height:3px}
+.particle:nth-child(3){left:40%;animation-delay:2s;animation-duration:8s;width:5px;height:5px}
+.particle:nth-child(4){left:55%;animation-delay:.5s;animation-duration:6s}
+.particle:nth-child(5){left:70%;animation-delay:3s;animation-duration:7s;width:3px;height:3px}
+.particle:nth-child(6){left:85%;animation-delay:1.5s;animation-duration:9s;width:5px;height:5px}
+.particle:nth-child(7){left:15%;animation-delay:4s;animation-duration:6s;width:3px;height:3px}
+.particle:nth-child(8){left:50%;animation-delay:2.5s;animation-duration:8s}
+.particle:nth-child(9){left:75%;animation-delay:.8s;animation-duration:5s;width:5px;height:5px}
+.particle:nth-child(10){left:90%;animation-delay:3.5s;animation-duration:7s;width:3px;height:3px}
+.particle:nth-child(11){left:35%;animation-delay:5s;animation-duration:6s}
+.particle:nth-child(12){left:60%;animation-delay:4.5s;animation-duration:9s;width:4px;height:4px}
+@keyframes particleFloat{
+  0%{opacity:0;transform:translateY(100vh) scale(0)}
+  20%{opacity:.8}
+  80%{opacity:.6}
+  100%{opacity:0;transform:translateY(-10vh) scale(1.5)}
+}
+.hero-content{position:relative;z-index:2;max-width:800px}
+.hero-logo{
+  width:120px;height:120px;border-radius:50%;
+  object-fit:cover;
+  border:4px solid #F5C518;
+  margin:0 auto 30px;
+  box-shadow:0 0 60px rgba(245,197,24,0.3);
+  animation:logoGlow 3s ease-in-out infinite
+}
+@keyframes logoGlow{
+  0%,100%{box-shadow:0 0 40px rgba(245,197,24,0.25)}
+  50%{box-shadow:0 0 80px rgba(245,197,24,0.5)}
+}
+.hero h1{
+  font-family:'Cairo',sans-serif;
+  font-size:56px;font-weight:900;
+  line-height:1.2;margin-bottom:5px;
+  color:#fff
+}
+.hero h1 .gold{color:#F5C518}
+.hero .subtitle{
+  font-family:'Montserrat',sans-serif;
+  font-size:22px;font-weight:700;
+  color:#F5C518;letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:20px
+}
+.hero .desc{
+  font-size:20px;color:#aaa;margin-bottom:40px;
+  line-height:1.7
+}
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-primary,.btn-secondary{
+  padding:16px 36px;border-radius:50px;
+  font-family:'Cairo',sans-serif;
+  font-weight:700;font-size:16px;
+  cursor:pointer;transition:all .3s;
+  display:inline-flex;align-items:center;gap:8px
+}
+.btn-primary{
+  background:#F5C518;color:#0D0D0D;border:2px solid #F5C518
+}
+.btn-primary:hover{
+  transform:translateY(-3px);box-shadow:0 10px 40px rgba(245,197,24,0.35)
+}
+.btn-secondary{
+  background:transparent;color:#fff;border:2px solid #F5C518
+}
+.btn-secondary:hover{
+  background:rgba(245,197,24,0.1);transform:translateY(-3px)
+}
+.scroll-indicator{
+  position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  color:#888;font-size:12px;animation:bounce 2s infinite
+}
+.scroll-indicator .arrow{
+  width:24px;height:24px;border-right:2px solid #F5C518;
+  border-bottom:2px solid #F5C518;transform:rotate(45deg)
+}
+@keyframes bounce{
+  0%,20%,50%,80%,100%{transform:translateX(-50%) translateY(0)}
+  40%{transform:translateX(-50%) translateY(-10px)}
+  60%{transform:translateX(-50%) translateY(-5px)}
+}
+
+/* ===== SECTION HEADERS ===== */
+.section{padding:100px 0;position:relative}
+.section-header{
+  text-align:center;margin-bottom:60px
+}
+.section-header h2{
+  font-family:'Cairo',sans-serif;
+  font-size:42px;font-weight:900;
+  color:#fff;margin-bottom:10px;
+  position:relative;display:inline-block
+}
+.section-header h2 .gold{color:#F5C518}
+.section-header h2::after{
+  content:'';display:block;width:80px;height:4px;
+  background:#F5C518;margin:12px auto 0;border-radius:2px
+}
+.section-header p{
+  font-size:18px;color:#888;margin-top:8px
+}
+
+/* ===== STATS ===== */
+.stats-bar{
+  background:#1A1A1A;padding:60px 0;
+  border-top:1px solid rgba(245,197,24,0.2);
+  border-bottom:1px solid rgba(245,197,24,0.2)
+}
+.stats-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0
+}
+.stat-item{
+  text-align:center;padding:20px;
+  position:relative
+}
+.stat-item:not(:last-child)::after{
+  content:'';position:absolute;right:0;top:50%;
+  transform:translateY(-50%);
+  width:1px;height:60px;background:rgba(245,197,24,0.3)
+}
+.stat-number{
+  font-family:'Montserrat',sans-serif;
+  font-size:48px;font-weight:700;color:#F5C518;
+  line-height:1
+}
+.stat-label{font-size:16px;color:#ccc;margin-top:8px}
+
+/* ===== ABOUT ===== */
+.about{background:#0D0D0D}
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center
+}
+.about-text h2{
+  font-family:'Cairo',sans-serif;
+  font-size:40px;font-weight:900;
+  color:#fff;margin-bottom:20px
+}
+.about-text h2 .gold{color:#F5C518}
+.about-text p{
+  font-size:18px;color:#bbb;line-height:1.9;
+  margin-bottom:20px
+}
+.about-visual{text-align:center}
+.about-visual img{
+  width:300px;height:300px;border-radius:50%;
+  object-fit:cover;
+  border:4px solid #F5C518;
+  box-shadow:0 0 60px rgba(245,197,24,0.2);
+  margin:0 auto
+}
+.about-badge{
+  display:inline-block;
+  background:#F5C518;color:#0D0D0D;
+  font-family:'Cairo',sans-serif;
+  font-weight:700;font-size:18px;
+  padding:10px 30px;border-radius:30px;
+  margin-top:20px
+}
+
+/* ===== TEACHERS (display only - no buttons) ===== */
+.teachers{background:#0D0D0D}
+.teachers-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:30px
+}
+.teacher-card{
+  background:#1A1A1A;border-radius:16px;
+  border-top:4px solid #F5C518;
+  padding:40px 30px;text-align:center;
+  transition:all .4s ease;
+  position:relative;overflow:hidden
+}
+.teacher-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+  background:linear-gradient(135deg,rgba(245,197,24,0.05),transparent);
+  opacity:0;transition:opacity .4s
+}
+.teacher-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 20px 60px rgba(245,197,24,0.15)
+}
+.teacher-card:hover::before{opacity:1}
+.teacher-card img{
+  width:130px;height:130px;border-radius:50%;
+  object-fit:cover;margin:0 auto 20px;
+  border:3px solid rgba(245,197,24,0.3);
+  transition:border-color .4s
+}
+.teacher-card:hover img{border-color:#F5C518}
+.teacher-card h3{
+  font-family:'Cairo',sans-serif;
+  font-size:22px;font-weight:700;
+  color:#fff;margin-bottom:8px
+}
+.teacher-subject{
+  display:inline-block;
+  background:#F5C518;color:#0D0D0D;
+  font-weight:700;font-size:14px;
+  padding:6px 20px;border-radius:20px;
+  margin-bottom:15px
+}
+.teacher-card p{
+  color:#999;font-size:15px;line-height:1.7
+}
+
+/* ===== SCHEDULES ===== */
+.schedules{background:#0D0D0D}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-bottom:40px}
+.tab-btn{
+  background:transparent;color:#888;
+  border:none;border-bottom:3px solid transparent;
+  padding:12px 20px;font-family:'Cairo',sans-serif;
+  font-weight:700;font-size:14px;
+  cursor:pointer;transition:all .3s
+}
+.tab-btn:hover{color:#F5C518}
+.tab-btn.active{color:#F5C518;border-bottom-color:#F5C518}
+.tab-panel{display:none}
+.tab-panel.active{display:block;animation:fadeIn .4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.tab-note{
+  background:rgba(245,197,24,0.1);
+  border-right:4px solid #F5C518;
+  padding:16px 20px;border-radius:8px;
+  margin-bottom:24px;font-size:16px;color:#ddd
+}
+.tab-note .icon{margin-left:8px}
+.schedule-table-wrap{overflow-x:auto}
+.schedule-table{
+  width:100%;border-collapse:collapse;
+  background:#1A1A1A;border-radius:12px;overflow:hidden
+}
+.schedule-table th{
+  background:#F5C518;color:#0D0D0D;
+  font-family:'Cairo',sans-serif;
+  font-weight:700;font-size:15px;
+  padding:14px 16px;text-align:center
+}
+.schedule-table td{
+  padding:12px 16px;text-align:center;
+  font-size:15px;color:#ccc;
+  border-bottom:1px solid rgba(255,255,255,0.05)
+}
+.schedule-table tr:hover td{background:rgba(245,197,24,0.05)}
+.contact-phone{
+  text-align:center;margin-top:30px;
+  font-size:18px;color:#F5C518;
+  font-family:'Cairo',sans-serif;font-weight:700
+}
+
+/* ===== WHY SMART ===== */
+.why{background:#0D0D0D}
+.features-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:30px
+}
+.feature-card{
+  background:#1A1A1A;border-radius:16px;
+  padding:35px 30px;text-align:center;
+  transition:all .4s;
+  border:1px solid rgba(245,197,24,0.1)
+}
+.feature-card:hover{
+  transform:translateY(-6px);
+  border-color:#F5C518;
+  box-shadow:0 15px 40px rgba(245,197,24,0.1)
+}
+.feature-icon{font-size:48px;margin-bottom:15px}
+.feature-card h3{
+  font-family:'Cairo',sans-serif;
+  font-size:20px;font-weight:700;
+  color:#fff;margin-bottom:10px
+}
+.feature-card p{color:#999;font-size:15px;line-height:1.7}
+
+/* ===== CONTACT ===== */
+.contact{background:#0D0D0D}
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start
+}
+.contact-map{
+  border-radius:16px;overflow:hidden;
+  border:2px solid rgba(245,197,24,0.2);
+  min-height:350px
+}
+.contact-map iframe{width:100%;height:100%;min-height:350px;display:block}
+.contact-info h2{
+  font-family:'Cairo',sans-serif;
+  font-size:36px;font-weight:900;color:#fff;
+  margin-bottom:25px
+}
+.contact-detail{
+  display:flex;align-items:flex-start;gap:15px;
+  margin-bottom:20px
+}
+.contact-detail .icon{font-size:24px;flex-shrink:0;margin-top:3px}
+.contact-detail .text{font-size:17px;color:#bbb;line-height:1.7}
+.contact-detail .text strong{color:#F5C518;display:block;margin-bottom:3px}
+.contact-cta{
+  margin-top:30px
+}
+.contact-cta a{
+  display:inline-flex;align-items:center;gap:10px;
+  background:#25D366;color:#fff;
+  padding:16px 36px;border-radius:50px;
+  font-family:'Cairo',sans-serif;
+  font-weight:700;font-size:17px;
+  transition:all .3s
+}
+.contact-cta a:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 40px rgba(37,211,102,0.35)
+}
+
+/* ===== SOCIAL ===== */
+.social-strip{
+  background:#111;padding:50px 0;
+  border-top:1px solid rgba(245,197,24,0.15);
+  border-bottom:1px solid rgba(245,197,24,0.15)
+}
+.social-grid{
+  display:flex;justify-content:center;gap:40px;flex-wrap:wrap
+}
+.social-item{
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  color:#ccc;font-size:14px;
+  transition:color .3s ease,transform .3s ease
+}
+.social-item:hover{
+  color:#F5C518;
+  transform:scale(1.2)
+}
+.social-item svg{
+  width:40px;height:40px;display:block
+}
+.social-icon-bg{
+  fill:currentColor
+}
+.social-icon-stroke{
+  stroke:currentColor
+}
+.social-icon-fill-white{
+  fill:#fff;stroke:none
+}
+.social-item:hover .social-icon-fill-white{fill:currentColor}
+
+/* ===== FOOTER ===== */
+.footer{
+  background:#0D0D0D;padding:60px 20px 30px;
+  text-align:center;
+  border-top:2px solid #F5C518
+}
+.footer img{
+  width:80px;height:80px;border-radius:50%;
+  object-fit:cover;margin:0 auto 15px;
+  border:2px solid #F5C518
+}
+.footer h3{
+  font-family:'Cairo',sans-serif;
+  font-size:22px;font-weight:700;
+  color:#fff;margin-bottom:5px
+}
+.footer .english{
+  font-family:'Montserrat',sans-serif;
+  font-size:14px;color:#F5C518;
+  margin-bottom:15px;letter-spacing:1px
+}
+.footer .info{
+  color:#888;font-size:15px;margin-bottom:5px
+}
+.footer .copyright{
+  color:#666;font-size:13px;margin-top:20px;
+  border-top:1px solid rgba(255,255,255,0.05);padding-top:20px
+}
+
+/* ===== FLOATING WHATSAPP ===== */
+.whatsapp-float{
+  position:fixed;bottom:24px;left:24px;z-index:999;
+  width:60px;height:60px;border-radius:50%;
+  background:#25D366;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 30px rgba(37,211,102,0.4);
+  transition:all .3s;
+  animation:whatsappPulse 2s infinite
+}
+.whatsapp-float svg{
+  width:30px;height:30px;display:block
+}
+.whatsapp-float:hover{
+  transform:scale(1.1);box-shadow:0 8px 40px rgba(37,211,102,0.6)
+}
+@keyframes whatsappPulse{
+  0%{box-shadow:0 0 0 0 rgba(37,211,102,0.6)}
+  70%{box-shadow:0 0 0 20px rgba(37,211,102,0)}
+  100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}
+}
+
+/* ===== SCROLL REVEAL ===== */
+.reveal{opacity:0;transform:translateY(40px);transition:all .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .hero h1{font-size:44px}
+  .section-header h2{font-size:34px}
+  .contact-grid{gap:30px}
+}
+@media(max-width:768px){
+  .hamburger{display:flex}
+  .nav-links{
+    position:fixed;top:74px;left:0;right:0;
+    background:rgba(13,13,13,0.97);backdrop-filter:blur(12px);
+    flex-direction:column;padding:30px 20px;gap:20px;
+    transform:translateY(-120%);transition:transform .4s;
+    border-bottom:1px solid rgba(245,197,24,0.15)
+  }
+  .nav-links.open{transform:translateY(0)}
+  .hero h1{font-size:34px}
+  .hero .subtitle{font-size:17px}
+  .hero .desc{font-size:17px}
+  .hero-logo{width:100px;height:100px}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .stat-item:nth-child(2)::after,
+  .stat-item:nth-child(4)::after{display:none}
+  .about-grid{grid-template-columns:1fr;gap:40px}
+  .teachers-grid{grid-template-columns:1fr}
+  .features-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .section-header h2{font-size:28px}
+  .stat-number{font-size:36px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;justify-content:flex-start}
+  .tab-btn{white-space:nowrap;font-size:13px;padding:10px 14px}
+  .schedule-table th,.schedule-table td{font-size:13px;padding:10px 8px}
+  .about-visual img{width:220px;height:220px}
+  .social-grid{gap:25px}
+}
+@media(max-width:480px){
+  .hero h1{font-size:28px}
+  .hero .subtitle{font-size:14px}
+  .btn-primary,.btn-secondary{padding:14px 28px;font-size:14px}
+  .section{padding:60px 0}
+  .section-header{margin-bottom:40px}
+  .section-header h2{font-size:24px}
+  .stat-number{font-size:30px}
+  .schedule-table th,.schedule-table td{font-size:12px;padding:8px 6px}
+  .about-text h2{font-size:30px}
+  .contact-info h2{font-size:28px}
+  .whatsapp-float{width:50px;height:50px;bottom:16px;left:16px}
+  .whatsapp-float svg{width:24px;height:24px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo">
+    <img src="https://i.ibb.co/mrCYrFLx/FB-IMG-1781411595179.jpg" alt="سنتر سمارت ابن خلدون">
+    <span>سمارت ابن خلدون</span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#hero" onclick="closeMenu()">الرئيسية</a></li>
+    <li><a href="#teachers" onclick="closeMenu()">المدرسين</a></li>
+    <li><a href="#schedules" onclick="closeMenu()">المواعيد</a></li>
+    <li><a href="#contact" onclick="closeMenu()">تواصل معنا</a></li>
+    <li><a href="#contact" class="nav-cta" onclick="closeMenu()">احجز مكانك</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="القائمة">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <div class="particles">
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+  </div>
+  <div class="hero-content">
+    <img class="hero-logo" src="https://i.ibb.co/mrCYrFLx/FB-IMG-1781411595179.jpg" alt="سنتر سمارت ابن خلدون">
+    <h1>بيتك <span class="gold">التاني</span></h1>
+    <div class="subtitle">Your Second Home</div>
+    <p class="desc">
+      سنتر سمارت ابن خلدون — المنصورة<br>
+      مراجعات الحسم 2026 | أفضل أساتذة الثانوية العامة
+    </p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">احجز مكانك الآن</a>
+      <a href="#about" class="btn-secondary">تعرف علينا أكتر</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>اسفل</span>
+    <div class="arrow"></div>
+  </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section class="stats-bar" id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-number" data-target="10">0</div>
+        <div class="stat-label">سنة خبرة+</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-number" data-target="5">0</div>
+        <div class="stat-label">أستاذ متخصص+</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-number" data-target="5000">0</div>
+        <div class="stat-label">طالب ناجح+</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-number" data-target="10">0</div>
+        <div class="stat-label">مادة دراسية+</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <h2>من <span class="gold">نحن</span>؟</h2>
+        <p>
+          سنتر سمارت ابن خلدون مش مجرد سنتر تعليمي —<br>
+          ده <strong style="color:#F5C518">بيتك التاني</strong> من 2015.
+        </p>
+        <p>
+          بنقدم لطلاب الثانوية العامة في المنصورة<br>
+          بيئة تعليمية احترافية مع أفضل الأساتذة المتخصصين،<br>
+          بأسلوب عصري يجمع بين الفهم والتطبيق والنتيجة.
+        </p>
+        <p>
+          هدفنا مش بس إنك تنجح — هدفنا <strong style="color:#F5C518">إنك تتفوق</strong>.
+        </p>
+      </div>
+      <div class="about-visual reveal">
+        <img src="https://i.ibb.co/mrCYrFLx/FB-IMG-1781411595179.jpg" alt="سنتر سمارت ابن خلدون">
+        <div class="about-badge">Since 2015</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TEACHERS (display only) ===== -->
+<section class="teachers section" id="teachers">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>نخبة من أفضل <span class="gold">الأساتذة</span></h2>
+      <p>نخبة متخصصة في كل المواد — خبرة وجودة مش هتلاقيها في أي مكان تاني</p>
+    </div>
+    <div class="teachers-grid">
+      <!-- Card 1 -->
+      <div class="teacher-card reveal">
+        <img src="https://i.ibb.co/ns282mBQ/FB-IMG-1781411117039.jpg" alt="أ. هشام أشرف">
+        <h3>أ. هشام أشرف</h3>
+        <span class="teacher-subject">التاريخ والجغرافيا</span>
+        <p>مراجعات حسم ليالي الامتحان — أسلوب مبسط وتدريب عملي على شكل الامتحان الحقيقي</p>
+      </div>
+      <!-- Card 2 -->
+      <div class="teacher-card reveal">
+        <img src="https://i.ibb.co/nNGrkqM4/FB-IMG-1781411362017.jpg" alt="أ. محمود جمال">
+        <h3>أ. محمود جمال</h3>
+        <span class="teacher-subject">الرياضيات — علمي رياضة</span>
+        <p>الضربة الأخيرة للثانوية — تجميع كامل للأفكار والتريكات بأسلوب النماذج الشاملة</p>
+      </div>
+      <!-- Card 3 -->
+      <div class="teacher-card reveal">
+        <img src="https://i.ibb.co/Kjhtsznw/FB-IMG-1781411392267.jpg" alt="أ. محمود جمال">
+        <h3>أ. محمود جمال</h3>
+        <span class="teacher-subject">الرياضيات — أدبي</span>
+        <p>المفاجأة المنتظرة لطلاب الأدبي — حل تفصيلي للأبواب والنموذج الشامل الأخير</p>
+      </div>
+      <!-- Card 4 -->
+      <div class="teacher-card reveal">
+        <img src="https://i.ibb.co/PvYtMrZm/FB-IMG-1781411433723.jpg" alt="م/باسم فتوح">
+        <h3>م/باسم فتوح</h3>
+        <span class="teacher-subject">التربية الوطنية</span>
+        <p>مراجعة شاملة لأهم الأفكار والأسئلة المتوقعة مع استعداد كامل لليلة الامتحان</p>
+      </div>
+      <!-- Card 5 -->
+      <div class="teacher-card reveal">
+        <img src="https://i.ibb.co/WpfVcdzf/FB-IMG-1781411453442.jpg" alt="م/أيمن أمجد">
+        <h3>م/أيمن أمجد</h3>
+        <span class="teacher-subject">التربية الوطنية</span>
+        <p>تدريب عملي على شكل الامتحان بطريقة سهلة ومبسطة — استعداد تام من أول وهلة</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SCHEDULES ===== -->
+<section class="schedules section" id="schedules">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>مواعيد المراجعات — <span class="gold">الحسم 2026</span></h2>
+      <p>الأماكن محدودة — احجز مكانك قبل ما يكتمل العدد</p>
+    </div>
+
+    <div class="tabs reveal">
+      <button class="tab-btn active" data-tab="0" onclick="switchTab(0)">أ. هشام أشرف</button>
+      <button class="tab-btn" data-tab="1" onclick="switchTab(1)">أ. محمود جمال — علمي</button>
+      <button class="tab-btn" data-tab="2" onclick="switchTab(2)">أ. محمود جمال — أدبي</button>
+      <button class="tab-btn" data-tab="3" onclick="switchTab(3)">م/باسم فتوح</button>
+      <button class="tab-btn" data-tab="4" onclick="switchTab(4)">م/أيمن أمجد</button>
+    </div>
+
+    <!-- Tab 0: Hisham -->
+    <div class="tab-panel active" id="tab-0">
+      <div class="tab-note"><span class="icon">⚡</span> ليالي امتحان الوطنية | مراجعات الحسم 2026</div>
+      <div class="schedule-table-wrap">
+        <table class="schedule-table">
+          <thead><tr><th>اليوم</th><th>التاريخ</th><th>الساعة</th><th>المكان</th></tr></thead>
+          <tbody>
+            <tr><td>الثلاثاء</td><td>16/6</td><td>4:00 م و 6:00 م</td><td>سنتر سمارت</td></tr>
+            <tr><td>الأربعاء</td><td>17/6</td><td>4:00 م و 6:00 م</td><td>سنتر سمارت</td></tr>
+            <tr><td>الخميس</td><td>18/6</td><td>4:00 م و 6:00 م</td><td>سنتر سمارت</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="contact-phone">⚠️ الأماكن محدودة — للحجز: 01024577818+</div>
+    </div>
+
+    <!-- Tab 1: Mahmoud Science -->
+    <div class="tab-panel" id="tab-1">
+      <div class="tab-note"><span class="icon">🥊</span> الضربة الأخيرة | كل طالب يحضر 3 حصص أسبوعياً — يختار ميعاد واحد</div>
+      <div class="schedule-table-wrap">
+        <table class="schedule-table">
+          <thead><tr><th>اليوم</th><th>الساعة</th><th>المكان</th></tr></thead>
+          <tbody>
+            <tr><td>السبت</td><td>10:00 ص</td><td>سنتر برافو</td></tr>
+            <tr><td>الأحد</td><td>12:00 م</td><td>سنتر سمارت</td></tr>
+            <tr><td>الاثنين</td><td>12:00 م</td><td>سنتر سمارت</td></tr>
+            <tr><td>الثلاثاء</td><td>12:00 م</td><td>سنتر برافو</td></tr>
+            <tr><td>الأربعاء</td><td>12:00 م</td><td>سنتر سمارت</td></tr>
+            <tr><td>الخميس</td><td>12:00 م</td><td>سنتر برافو</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="contact-phone">⚠️ الأماكن محدودة — للحجز: 01024577818+</div>
+    </div>
+
+    <!-- Tab 2: Mahmoud Adabi -->
+    <div class="tab-panel" id="tab-2">
+      <div class="tab-note"><span class="icon">🥊</span> الضربة الأخيرة — المفاجأة المنتظرة لطلاب الأدبي</div>
+      <div class="schedule-table-wrap">
+        <table class="schedule-table">
+          <thead><tr><th>اليوم</th><th>التاريخ</th><th>الساعة</th><th>المحتوى</th><th>المكان</th></tr></thead>
+          <tbody>
+            <tr><td>السبت</td><td>13/6</td><td>12:00</td><td>الباب الأول والثاني والثالث</td><td>طلخا</td></tr>
+            <tr><td>السبت</td><td>13/6</td><td>02:00</td><td>الباب الأول والثاني والثالث</td><td>توتال</td></tr>
+            <tr><td>السبت</td><td>13/6</td><td>04:00</td><td>الباب الأول والثاني والثالث</td><td>سمارت</td></tr>
+            <tr><td>الاثنين</td><td>15/6</td><td>02:00</td><td>الباب الرابع والخامس</td><td>طلخا</td></tr>
+            <tr><td>الاثنين</td><td>15/6</td><td>04:00</td><td>الباب الرابع والخامس</td><td>توتال</td></tr>
+            <tr><td>الاثنين</td><td>15/6</td><td>06:00</td><td>الباب الرابع والخامس</td><td>سمارت</td></tr>
+            <tr><td>الأربعاء</td><td>17/6</td><td>02:00</td><td>النموذج الشامل الأخير</td><td>طلخا</td></tr>
+            <tr><td>الأربعاء</td><td>17/6</td><td>04:00</td><td>النموذج الشامل الأخير</td><td>توتال</td></tr>
+            <tr><td>الأربعاء</td><td>17/6</td><td>06:00</td><td>النموذج الشامل الأخير</td><td>سمارت</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="contact-phone">⚠️ الأماكن محدودة — للحجز: 01024577818+</div>
+    </div>
+
+    <!-- Tab 3: Bassem -->
+    <div class="tab-panel" id="tab-3">
+      <div class="tab-note"><span class="icon">📚</span> مراجعة شاملة — استعداد لليلة الامتحان</div>
+      <div class="schedule-table-wrap">
+        <table class="schedule-table">
+          <thead><tr><th>الأيام</th><th>الساعة</th><th>المكان</th></tr></thead>
+          <tbody>
+            <tr><td>خميس — جمعة — سبت</td><td>5:00 م</td><td>سنتر سمارت</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="contact-phone">⚠️ الأماكن محدودة — للحجز: 01024577818+</div>
+    </div>
+
+    <!-- Tab 4: Ayman -->
+    <div class="tab-panel" id="tab-4">
+      <div class="tab-note"><span class="icon">📚</span> تدريب عملي على شكل الامتحان — استعداد تام من أول وهلة</div>
+      <div class="schedule-table-wrap">
+        <table class="schedule-table">
+          <thead><tr><th>الأيام</th><th>الساعة</th><th>المكان</th></tr></thead>
+          <tbody>
+            <tr><td>خميس — جمعة — سبت</td><td>3:30 م</td><td>سنتر سمارت</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="contact-phone">⚠️ الأماكن محدودة — للحجز: 01024577818+</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY SMART ===== -->
+<section class="why section" id="why">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>ليه <span class="gold">سمارت</span>؟</h2>
+      <p>أكتر من 10 سنين خبرة في تدريس الثانوية العامة في المنصورة</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">🏆</div>
+        <h3>خبرة أكتر من 10 سنين</h3>
+        <p>من 2015 وإحنا بنصنع النجاح في المنصورة</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">👨‍🏫</div>
+        <h3>أفضل الأساتذة</h3>
+        <p>نخبة من المتخصصين في كل مادة دراسية</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">📚</div>
+        <h3>منهج منظم وواضح</h3>
+        <p>من أول الفهم لحد النموذج الشامل الأخير</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🎯</div>
+        <h3>نتائج حقيقية</h3>
+        <p>آلاف الطلاب حققوا أهدافهم معانا</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact section" id="contact">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>تواصل <span class="gold">معانا</span></h2>
+      <p>احجز مكانك دلوقتي — الأماكن محدودة والوقت بيجري</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-map reveal">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3419.999!2d31.3813889!3d31.0413889!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzHCsDAyJzI5LjAiTiAzMcKwMjInNTMuMCJF!5e0!3m2!1sar!2seg!4v1" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div class="contact-info reveal">
+        <h2>احجز مكانك <span class="gold">دلوقتي</span></h2>
+        <div class="contact-detail">
+          <div class="icon">📍</div>
+          <div class="text">
+            <strong>العنوان</strong>
+            توريل — شارع نادي الشرطة<br>
+            إمام حديقة الحيوان أسفل سوبر ماركت الأمل<br>
+            المنصورة، مصر
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="icon">📞</div>
+          <div class="text">
+            <strong>اتصل بنا</strong>
+            01024577818+
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="icon">💬</div>
+          <div class="text">
+            <strong>واتساب</strong>
+            تواصل معنا مباشرة عبر واتساب
+          </div>
+        </div>
+        <div class="contact-cta">
+          <a href="https://wa.me/201024577818" target="_blank" rel="noopener">💬 ابعتلنا رسالة على واتساب الآن</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOCIAL (SVG Icons) ===== -->
+<section class="social-strip" id="social">
+  <div class="container">
+    <div class="social-grid">
+      <!-- Facebook -->
+      <a href="https://www.facebook.com/share/1CdyA6Xqmx/" target="_blank" rel="noopener" class="social-item">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+        </svg>
+        <span>فيسبوك</span>
+      </a>
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/center_smart_ibn_khaldoun" target="_blank" rel="noopener" class="social-item">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+        <span>انستجرام</span>
+      </a>
+      <!-- TikTok -->
+      <a href="https://www.tiktok.com/@smart20155" target="_blank" rel="noopener" class="social-item">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/>
+        </svg>
+        <span>تيك توك</span>
+      </a>
+      <!-- WhatsApp -->
+      <a href="https://wa.me/201024577818" target="_blank" rel="noopener" class="social-item">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+        </svg>
+        <span>واتساب</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <img src="https://i.ibb.co/mrCYrFLx/FB-IMG-1781411595179.jpg" alt="سنتر سمارت ابن خلدون">
+    <h3>سنتر سمارت ابن خلدون</h3>
+    <div class="english">Smart Ibn Khaldoun Educational Center</div>
+    <div class="info">Since 2015 | المنصورة، مصر</div>
+    <div class="copyright">© 2026 Smart Ibn Khaldoun. All Rights Reserved.</div>
+  </div>
+</footer>
+
+<!-- ===== FLOATING WHATSAPP (SVG Icon) ===== -->
+<a href="https://wa.me/201024577818" target="_blank" rel="noopener" class="whatsapp-float" aria-label="واتساب">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+// ===== MOBILE MENU =====
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('active');
+  navLinks.classList.toggle('open');
+});
+
+function closeMenu() {
+  hamburger.classList.remove('active');
+  navLinks.classList.remove('open');
+}
+
+// Close menu on link click
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', closeMenu);
+});
+
+// ===== NAVBAR SCROLL SHADOW =====
+window.addEventListener('scroll', () => {
+  const navbar = document.getElementById('navbar');
+  if (window.scrollY > 50) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+});
+
+// ===== TABS =====
+let currentTab = 0;
+
+function switchTab(index) {
+  // Close mobile menu if open
+  closeMenu();
+
+  // Update buttons
+  document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', i === index);
+  });
+
+  // Update panels
+  document.querySelectorAll('.tab-panel').forEach((panel, i) => {
+    panel.classList.toggle('active', i === index);
+  });
+
+  currentTab = index;
+
+  // Scroll to schedules section if not already there
+  const schedulesSection = document.getElementById('schedules');
+  if (window.location.hash !== '#schedules') {
+    schedulesSection.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+// ===== STATS COUNTER =====
+let statsCounted = false;
+
+function animateCounters() {
+  if (statsCounted) return;
+  statsCounted = true;
+
+  const counters = document.querySelectorAll('.stat-number');
+  counters.forEach(counter => {
+    const target = parseInt(counter.getAttribute('data-target'));
+    const increment = Math.ceil(target / 40);
+    const updateCounter = () => {
+      const current = parseInt(counter.innerText.replace(/[+,]/g, ''));
+      if (current < target) {
+        const next = Math.min(current + increment, target);
+        counter.innerText = next + '+';
+        requestAnimationFrame(updateCounter);
+      } else {
+        counter.innerText = target + '+';
+      }
+    };
+    updateCounter();
+  });
+}
+
+// ===== SCROLL REVEAL (Intersection Observer) =====
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.2 });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// Stats observer
+const statsObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      animateCounters();
+    }
+  });
+}, { threshold: 0.3 });
+
+const statsBar = document.querySelector('.stats-bar');
+if (statsBar) statsObserver.observe(statsBar);
+
+// ===== SMOOTH SCROLL FOR NAV LINKS =====
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// ===== PRELOAD IMAGES TO PREVENT FLICKER =====
+const images = [
+  'https://i.ibb.co/mrCYrFLx/FB-IMG-1781411595179.jpg',
+  'https://i.ibb.co/ns282mBQ/FB-IMG-1781411117039.jpg',
+  'https://i.ibb.co/nNGrkqM4/FB-IMG-1781411362017.jpg',
+  'https://i.ibb.co/Kjhtsznw/FB-IMG-1781411392267.jpg',
+  'https://i.ibb.co/PvYtMrZm/FB-IMG-1781411433723.jpg',
+  'https://i.ibb.co/WpfVcdzf/FB-IMG-1781411453442.jpg'
+];
+images.forEach(src => {
+  const img = new Image();
+  img.src = src;
+});
+
+console.log('✅ سنتر سمارت ابن خلدون — Website Loaded Successfully');
+</script>
+</body>
+</html>
